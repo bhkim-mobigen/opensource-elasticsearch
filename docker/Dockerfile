@@ -17,13 +17,14 @@ COPY ../elasticsearch-8.9.0-linux-x86_64.tar.gz /elasticsearch-8.9.0-linux-x86_6
 #압축 해제
 RUN tar -xvzf elasticsearch-8.9.0-linux-x86_64.tar.gz
 
-#권한 설정
-RUN chmod 755 /elasticsearch-8.9.0/bin/*.sh
-
 #설정 이동
 COPY jvm.options /elasticsearch-8.9.0/config/jvm.options
 COPY elasticsearch.yml /elasticsearch-8.9.0/config/elasticsearch.yml
 COPY entrypoint.sh /elasticsearch-8.9.0/entrypoint.sh
+
+#권한 설정
+RUN chmod 755 /elasticsearch-8.9.0/bin/*
+RUN chmod 755 /elasticsearch-8.9.0/*.sh
 
 #volume 구성을 위한 기본 복제
 RUN mkdir /defaultfile
