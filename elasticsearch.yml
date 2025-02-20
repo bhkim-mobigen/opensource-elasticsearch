@@ -81,7 +81,4 @@ cluster.initial_master_nodes: ["elastic-node1"]
 #
 #action.destructive_requires_name: false
 xpack.security.http.ssl.enabled: false
-#xpack.security.transport.ssl.keystore.path: certs/elastic-certificates.p12
-#xpack.security.transport.ssl.truststore.path: certs/elastic-certificates.p12
-#xpack.security.transport.ssl.keystore.secure_password: "your_keystore_password"
-#xpack.security.transport.ssl.truststore.secure_password: "your_truststore_password"
+bootstrap.system_call_filter: false
