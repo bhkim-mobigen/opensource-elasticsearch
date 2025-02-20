@@ -3,6 +3,7 @@ FROM rockylinux:8.9
 
 # ps 설치
 RUN dnf -y install procps-ng
+RUN dnf update -y && dnf install -y sudo
 
 #timezone 설정
 RUN ln -sf /usr/share/zoneinfo/Asia/Seoul /etc/localtime && dnf install -y tzdata && dnf clean all
@@ -35,6 +36,7 @@ RUN cp -r /elasticsearch-8.9.0/config /defaultfile/elasticsearch-8.9.0/config
 
 WORKDIR /elasticsearch-8.9.0
 
+RUN groupadd -r sudo || true
 RUN useradd elastic
 RUN usermod -aG sudo elastic && echo "elastic ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
