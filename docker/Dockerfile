@@ -35,12 +35,12 @@ RUN cp -r /elasticsearch-8.9.0/config /defaultfile/elasticsearch-8.9.0/config
 
 WORKDIR /elasticsearch-8.9.0
 
-useradd elastic
+RUN useradd elastic
 
-chown -R elastic:elastic /elasticsearch-8.9.0
+RUN chown -R elastic:elastic /elasticsearch-8.9.0
 
-su - elastic
+USER elastic
 
-./bin/elasticsearch-plugin install analysis-nori
+RUN ./bin/elasticsearch-plugin install analysis-nori
 
 CMD ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]
