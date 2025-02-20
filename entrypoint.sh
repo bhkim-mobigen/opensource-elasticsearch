@@ -3,9 +3,7 @@
 useradd elastic
 chown elastic:elastic /elasticsearch-8.9.0
 
-su - elastic -c
-
-`
+su - elastic -c `
 DIR="$( cd "$( dirname "$0" )" && pwd -P )"
 cd $DIR
 
