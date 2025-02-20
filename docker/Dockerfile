@@ -21,7 +21,7 @@ RUN tar -xvzf elasticsearch-8.9.0-linux-x86_64.tar.gz
 RUN chmod 755 /elasticsearch-8.9.0/bin/*.sh
 
 #설정 이동
-COPY jvm.option /elasticsearch-8.9.0/config/jvm.option
+COPY jvm.options /elasticsearch-8.9.0/config/jvm.options
 COPY elasticsearch.yml /elasticsearch-8.9.0/config/elasticsearch.yml
 COPY entrypoint.sh /elasticsearch-8.9.0/entrypoint.sh
 
