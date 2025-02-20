@@ -16,4 +16,4 @@ services:
     environment:
       - ES_SKIP_ROOT=1
       - discovery.type=single-node
-    command: ["sh", "-c", "set -e;sudo -u elasticsearch /elasticsearch-8.9.0/entrypoint.sh"]
+    command: ["sh", "-c", "set -e;/elasticsearch-8.9.0/entrypoint.sh"]
