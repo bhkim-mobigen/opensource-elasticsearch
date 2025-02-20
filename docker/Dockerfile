@@ -37,7 +37,7 @@ RUN cp -r /elasticsearch-8.9.0 /defaultfile/elasticsearch-8.9.0
 
 
 RUN chown -R elastic:elastic /elasticsearch-8.9.0
-RUN chown -R elastic:elastic /defaultfile-8.9.0
+RUN chown -R elastic:elastic /defaultfile
 
 USER elastic
 
