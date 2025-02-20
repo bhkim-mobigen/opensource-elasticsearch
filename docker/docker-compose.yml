@@ -14,5 +14,5 @@ services:
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/config:/elasticsearch-8.9.0/config
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/logs:/elasticsearch-8.9.0/logs
     environment:
-      - ENVIRONMENT=docker
+      - ES_SKIP_ROOT=1
     command: ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]
