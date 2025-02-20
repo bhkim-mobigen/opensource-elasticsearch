@@ -32,9 +32,6 @@ RUN mkdir /defaultfile
 #기본 데이터 보존용 파일 복제
 RUN cp -r /elasticsearch-8.9.0 /defaultfile/elasticsearch-8.9.0
 
-RUN chown -R elastic:elastic /elasticsearch-8.9.0
-RUN chown -R elastic:elastic /defaultfile
-
 WORKDIR /elasticsearch
 
 CMD ["sh", "-c", "set -e;ES_JAVA_OPTS=\"-Des.allow.root=true\" /elasticsearch-8.9.0/entrypoint.sh"]
