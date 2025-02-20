@@ -3,7 +3,6 @@ cd $DIR/..
 
 export DATA_CATALOG_SOLUTION_DATA=/DATA_CATALOG/data
 export DATA_CATALOG_SOLUTION_IMG_VERSION=0.4
-mkdir -p $DATA_CATALOG_SOLUTION_DATA/data-catalog-solution
 
 if [ -z "$1" ]; then
     docker-compose -f docker/docker-compose.yml up -d

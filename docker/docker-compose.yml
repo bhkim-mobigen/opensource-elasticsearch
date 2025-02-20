@@ -5,16 +5,14 @@ services:
     build:
       context: ../
       dockerfile: docker/Dockerfile
-    image: data-catalog-elasticsearch
+    image: data-catalog-elasticsearch:0.1
     container_name: ElasticSearch
     ports:
       - "9200:9200"
-    user: "1000:1000"
     volumes:
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/data:/elasticsearch-8.9.0/data
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/config:/elasticsearch-8.9.0/config
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/logs:/elasticsearch-8.9.0/logs
     environment:
-      - ES_SKIP_ROOT=1
       - discovery.type=single-node
     command: ["sh", "-c", "set -e;/elasticsearch-8.9.0/entrypoint.sh"]
