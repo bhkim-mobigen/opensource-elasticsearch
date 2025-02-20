@@ -28,10 +28,19 @@ RUN chmod 755 /elasticsearch-8.9.0/*.sh
 
 #volume 구성을 위한 기본 복제
 RUN mkdir /defaultfile
+RUN mkdir /defaultfile/elasticsearch-8.9.0
 
 #기본 데이터 보존용 파일 복제
-RUN cp -r /elasticsearch-8.9.0 /defaultfile/elasticsearch-8.9.0
+RUN cp -r /elasticsearch-8.9.0/config /defaultfile/elasticsearch-8.9.0/config
 
 WORKDIR /elasticsearch-8.9.0
 
-CMD ["sh", "-c", "set -e;ES_JAVA_OPTS=\"-Des.allow.root=true\" /elasticsearch-8.9.0/entrypoint.sh"]
+useradd elastic
+
+chown -R elastic:elastic /elasticsearch-8.9.0
+
+su - elastic
+
+./bin/elasticsearch-plugin install analysis-nori
+
+CMD ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]

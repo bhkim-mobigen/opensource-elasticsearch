@@ -81,4 +81,4 @@ cluster.initial_master_nodes: ["elastic-node1"]
 #
 #action.destructive_requires_name: false
 xpack.security.http.ssl.enabled: false
-bootstrap.system_call_filter: false
+xpack.security.enabled: false
