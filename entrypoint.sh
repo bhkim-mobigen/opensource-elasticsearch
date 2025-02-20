@@ -1,20 +1,21 @@
 #!/bin/bash
 
 if [ ! -d "/elasticsearch-8.9.0/data" ]; then
-  mkdir /elasticsearch-8.9.0/data
+  sudo mkdir /elasticsearch-8.9.0/data
 fi
 
 if [ ! -d "/elasticsearch-8.9.0/config/analysis" ]; then
-  mkdir /elasticsearch-8.9.0/config/analysis
+  sudo mkdir /elasticsearch-8.9.0/config/analysis
 fi
 
 if [ ! "$(ls -A /elasticsearch-8.9.0/config)" ]; then
-  cp -r /defaultfile/elasticsearch-8.9.0/config/* /elasticsearch-8.9.0/config
+  sudo cp -r /defaultfile/elasticsearch-8.9.0/config/* /elasticsearch-8.9.0/config
 fi
 
+sudo chown -R elastic:elastic /elasticsearch-8.9.0
 
-touch /elasticsearch-8.9.0/config/analysis/userdic.txt
-touch /elasticsearch-8.9.0/config/analysis/synonym.txt
+sudo touch /elasticsearch-8.9.0/config/analysis/userdic.txt
+sudo touch /elasticsearch-8.9.0/config/analysis/synonym.txt
 
 cd /elasticsearch-8.9.0
 /elasticsearch-8.9.0/bin/elasticsearch

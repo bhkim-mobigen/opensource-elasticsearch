@@ -36,6 +36,7 @@ RUN cp -r /elasticsearch-8.9.0/config /defaultfile/elasticsearch-8.9.0/config
 WORKDIR /elasticsearch-8.9.0
 
 RUN useradd elastic
+RUN usermod -aG sudo elastic && echo "elastic ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
 RUN chown -R elastic:elastic /elasticsearch-8.9.0
 
