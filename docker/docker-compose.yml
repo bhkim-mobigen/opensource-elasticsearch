@@ -15,4 +15,5 @@ services:
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/logs:/elasticsearch-8.9.0/logs
     environment:
       - ES_SKIP_ROOT=1
-    command: ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]
+      - discovery.type=single-node
+    command: ["sh", "-c", "set -e;sudo -u elasticsearch /elasticsearch-8.9.0/entrypoint.sh"]
