@@ -3,7 +3,7 @@ FROM rockylinux:8.9
 
 # ps 설치
 RUN dnf -y install procps-ng
-RUN dnf update -y && dnf install -y sudo
+RUN dnf -y install sudo
 
 #timezone 설정
 RUN ln -sf /usr/share/zoneinfo/Asia/Seoul /etc/localtime && dnf install -y tzdata && dnf clean all
