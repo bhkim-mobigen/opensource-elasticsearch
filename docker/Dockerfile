@@ -34,8 +34,10 @@ RUN mkdir /defaultfile/elasticsearch-8.9.0
 #기본 데이터 보존용 파일 복제
 RUN cp -r /elasticsearch-8.9.0/config /defaultfile/elasticsearch-8.9.0/config
 
+#기본 경로 재지정
 WORKDIR /elasticsearch-8.9.0
 
+#ES용 기본 사용자 계정 생성 및 권한 설정
 RUN groupadd -r sudo || true
 RUN useradd elastic
 RUN usermod -aG sudo elastic && echo "elastic ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
@@ -44,6 +46,7 @@ RUN chown -R elastic:elastic /elasticsearch-8.9.0
 
 USER elastic
 
+#NORI TOKENIZER를 위한 플러그인 설치
 RUN ./bin/elasticsearch-plugin install analysis-nori
 
 CMD ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]
