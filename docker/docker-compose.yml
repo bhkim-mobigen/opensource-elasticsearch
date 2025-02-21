@@ -9,6 +9,7 @@ services:
     container_name: ElasticSearch
     ports:
       - "9200:9200"
+      - "9300:9300"
     volumes:
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/data:/elasticsearch-8.9.0/data
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/config:/elasticsearch-8.9.0/config
