@@ -13,6 +13,7 @@ services:
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/data:/elasticsearch-8.9.0/data
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/config:/elasticsearch-8.9.0/config
       - $DATA_CATALOG_SOLUTION_DATA/elasticsearch/logs:/elasticsearch-8.9.0/logs
+      - /etc/hosts:/etc/hosts
     environment:
       - discovery.type=single-node
       - USER=elastic
