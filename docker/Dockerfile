@@ -18,6 +18,9 @@ COPY ../elasticsearch-8.9.0-linux-x86_64.tar.gz /elasticsearch-8.9.0-linux-x86_6
 #압축 해제
 RUN tar -xvzf elasticsearch-8.9.0-linux-x86_64.tar.gz
 
+#필요 없는 파일 제거
+RUN rm elasticsearch-8.9.0-linux-x86_64.tar.gz
+
 #설정 이동
 COPY jvm.options /elasticsearch-8.9.0/config/jvm.options
 COPY elasticsearch.yml /elasticsearch-8.9.0/config/elasticsearch.yml
