@@ -18,4 +18,5 @@ services:
     environment:
       - discovery.type=single-node
       - USER=elastic
+    working_dir: /elasticsearch-8.9.0
     command: ["sh", "-c", "set -e;/elasticsearch-8.9.0/entrypoint.sh"]
