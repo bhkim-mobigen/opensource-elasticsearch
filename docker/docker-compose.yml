@@ -5,7 +5,7 @@ services:
     build:
       context: ../
       dockerfile: docker/Dockerfile
-    image: data-catalog-elasticsearch:0.1
+    image: data-catalog-elasticsearch:$IMG_VERSION
     container_name: ElasticSearch
     ports:
       - "9200:9200"
