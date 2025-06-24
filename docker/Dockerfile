@@ -52,4 +52,7 @@ USER elastic
 #NORI TOKENIZER를 위한 플러그인 설치
 RUN ./bin/elasticsearch-plugin install analysis-nori
 
+# bashrc 설정 추가
+RUN echo 'alias ll="ls -alF --color=auto"' >> /home/elastic/.bashrc
+
 CMD ["sh", "-c", "set -e; /elasticsearch-8.9.0/entrypoint.sh"]
