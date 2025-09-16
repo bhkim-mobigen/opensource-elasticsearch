@@ -1,12 +1,12 @@
 version: '0.1'
 
 services:
-  elasticsearch:
+  data-catalog-elasticsearch:
     build:
       context: ../
       dockerfile: docker/Dockerfile
     image: data-catalog-elasticsearch:$IMG_VERSION
-    container_name: elasticsearch
+    container_name: data-catalog-elasticsearch
     ports:
       - "9200:9200"
       - "9300:9300"
